@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RankForge Digital — SEO &amp; Google Ads That Actually Rank</title>
+<meta name="description" content="RankForge Digital helps businesses rank #1 on Google with expert SEO and Google Ads management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A1F26;
+    --bg-alt:#0E2833;
+    --surface:#123340;
+    --surface-2:#164154;
+    --border:#1F4B5C;
+    --text:#EAF6F6;
+    --text-dim:#9FC1C7;
+    --text-faint:#6D919A;
+    --gold:#FFB800;
+    --gold-dim:#C9920A;
+    --teal:#2DD4BF;
+    --teal-dim:#1A9C8C;
+    --danger:#FF6B6B;
+    --radius:14px;
+    --maxw:1180px;
+    --shadow:0 20px 50px -20px rgba(0,0,0,0.55);
+    font-size:16px;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background:
+      radial-gradient(circle at 15% 0%, rgba(45,212,191,0.10), transparent 40%),
+      radial-gradient(circle at 90% 20%, rgba(255,184,0,0.08), transparent 45%);
+    pointer-events:none;
+    z-index:0;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700;
+    letter-spacing:-0.02em;
+    color:#fff;
+  }
+  .mono{font-family:'JetBrains Mono',monospace;}
+  a{color:inherit; text-decoration:none;}
+  img{max-width:100%; display:block;}
+  ul{list-style:none;}
+  section{position:relative; z-index:1;}
+  .wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px;}
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--teal);
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .eyebrow::before{content:"//"; color:var(--gold);}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    padding:14px 26px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    border:1px solid transparent;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease, border-color .18s ease;
+    white-space:nowrap;
+  }
+  .btn:focus-visible{outline:2px solid var(--teal); outline-offset:3px;}
+  .btn-gold{
+    background:linear-gradient(135deg, var(--gold), var(--gold-dim));
+    color:#101010;
+    box-shadow:0 10px 30px -10px rgba(255,184,0,0.55);
+  }
+  .btn-gold:hover{transform:translateY(-2px); box-shadow:0 14px 34px -8px rgba(255,184,0,0.65);}
+  .btn-ghost{
+    background:transparent;
+    border-color:var(--border);
+    color:var(--text);
+  }
+  .btn-ghost:hover{border-color:var(--teal); color:var(--teal); transform:translateY(-2px);}
+  .btn-sm{padding:10px 18px; font-size:0.85rem;}
+
+  /* NAV */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(10,31,38,0.82);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--border);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:16px; padding-bottom:16px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Space Grotesk',sans-serif;
+    font-weight:700; font-size:1.2rem; color:#fff;
+  }
+  .logo-mark{
+    width:34px; height:34px; border-radius:9px;
+    background:linear-gradient(135deg, var(--gold), var(--teal));
+    display:flex; align-items:center; justify-content:center;
+    color:#0A1F26; font-weight:700; font-family:'JetBrains Mono',monospace; font-size:1rem;
+  }
+  .nav-links{display:flex; gap:32px; align-items:center;}
+  .nav-links a{
+    font-size:0.92rem; color:var(--text-dim); font-weight:500;
+    transition:color .15s ease;
+  }
+  .nav-links a:hover{color:var(--teal);}
+  .nav-cta{display:flex; align-items:center; gap:14px;}
+  .menu-toggle{display:none; background:none; border:none; color:#fff; font-size:1.5rem; cursor:pointer;}
+
+  @media (max-width: 900px){
+    .nav-links{
+      position:absolute; top:100%; left:0; right:0;
+      background:var(--bg-alt);
+      flex-direction:column;
+      padding:20px 24px 28px;
+      gap:18px;
+      border-bottom:1px solid var(--border);
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .menu-toggle{display:block;}
+    .nav-cta .btn-ghost{display:none;}
+  }
+
+  /* HERO */
+  .hero{
+    padding:80px 0 60px;
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  .hero h1{
+    font-size:clamp(2.2rem, 4.6vw, 3.4rem);
+    line-height:1.08;
+    margin-bottom:22px;
+  }
+  .hero h1 span{color:var(--gold);}
+  .hero p{
+    color:var(--text-dim);
+    font-size:1.08rem;
+    max-width:520px;
+    margin-bottom:32px;
+  }
+  .hero-actions{display:flex; gap:16px; flex-wrap:wrap; margin-bottom:36px;}
+  .hero-trust{display:flex; gap:28px; flex-wrap:wrap;}
+  .hero-trust div{display:flex; flex-direction:column;}
+  .hero-trust strong{font-family:'JetBrains Mono',monospace; color:var(--gold); font-size:1.3rem;}
+  .hero-trust span{font-size:0.78rem; color:var(--text-faint);}
+
+  /* Signature: ranking climb card */
+  .rank-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    box-shadow:var(--shadow);
+    overflow:hidden;
+  }
+  .rank-card-bar{
+    display:flex; align-items:center; gap:8px;
+    padding:12px 16px;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+  }
+  .rank-card-bar .dot{width:9px; height:9px; border-radius:50%; background:var(--border);}
+  .rank-card-bar .dot:nth-child(1){background:#FF6B6B;}
+  .rank-card-bar .dot:nth-child(2){background:#FFB800;}
+  .rank-card-bar .dot:nth-child(3){background:#2DD4BF;}
+  .rank-card-url{
+    margin-left:10px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;
+    color:var(--text-faint);
+    background:var(--bg-alt);
+    padding:5px 12px;
+    border-radius:6px;
+    flex:1;
+  }
+  .rank-card-body{padding:26px 22px 30px;}
+  .rank-card-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.75rem;
+    color:var(--text-faint);
+    text-transform:uppercase;
+    letter-spacing:0.1em;
+    margin-bottom:6px;
+  }
+  .rank-number{
+    font-family:'JetBrains Mono',monospace;
+    font-weight:700;
+    font-size:4.2rem;
+    line-height:1;
+    color:var(--danger);
+    animation:rankClimb 6s infinite;
+    display:inline-block;
+  }
+  .rank-number::before{content:"#";}
+  @keyframes rankClimb{
+    0%{content:"#47"; color:var(--danger);}
+    0%, 20%{transform:translateY(0);}
+  }
+  .rank-suffix{font-size:1rem; color:var(--text-faint); margin-top:8px;}
+  .rank-track{
+    margin-top:22px; height:8px; border-radius:99px;
+    background:var(--bg-alt);
+    overflow:hidden;
+    position:relative;
+  }
+  .rank-track-fill{
+    position:absolute; left:0; top:0; bottom:0;
+    width:8%;
+    border-radius:99px;
+    background:linear-gradient(90deg, var(--teal), var(--gold));
+    animation:trackFill 6s infinite;
+  }
+  @keyframes trackFill{
+    0%{width:8%;}
+    30%{width:35%;}
+    60%{width:70%;}
+    85%,100%{width:96%;}
+  }
+  .rank-meta{display:flex; justify-content:space-between; margin-top:18px; font-size:0.82rem; color:var(--text-faint);}
+  .rank-meta strong{color:var(--teal); font-family:'JetBrains Mono',monospace;}
+
+  /* number-swap animation via JS classes */
+  .rank-number[data-step="0"]{color:var(--danger);}
+  .rank-number[data-step="1"]{color:#FF9F5A;}
+  .rank-number[data-step="2"]{color:var(--gold);}
+  .rank-number[data-step="3"]{color:var(--teal);}
+
+  @media (max-width: 900px){
+    .hero{grid-template-columns:1fr; padding-top:48px;}
+    .hero p{max-width:none;}
+  }
+
+  /* SECTION HEADERS */
+  .section-head{max-width:640px; margin-bottom:48px;}
+  .section-head h2{font-size:clamp(1.7rem, 3.4vw, 2.4rem); margin-bottom:14px;}
+  .section-head p{color:var(--text-dim); font-size:1.02rem;}
+  .section-pad{padding:80px 0;}
+  .section-pad.alt{background:var(--bg-alt); border-top:1px solid var(--border); border-bottom:1px solid var(--border);}
+
+  /* SERVICES */
+  .services-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  .service-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:30px 26px;
+    transition:transform .2s ease, border-color .2s ease;
+  }
+  .service-card:hover{transform:translateY(-4px); border-color:var(--teal);}
+  .service-icon{
+    width:48px; height:48px; border-radius:12px;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.4rem;
+    background:var(--surface-2);
+    margin-bottom:18px;
+  }
+  .service-card h3{font-size:1.15rem; margin-bottom:10px; color:#fff;}
+  .service-card p{color:var(--text-dim); font-size:0.92rem; margin-bottom:14px;}
+  .service-card ul li{
+    font-size:0.85rem; color:var(--text-faint);
+    padding-left:18px; position:relative; margin-bottom:6px;
+  }
+  .service-card ul li::before{
+    content:"→"; position:absolute; left:0; color:var(--gold);
+  }
+  @media (max-width:900px){.services-grid{grid-template-columns:1fr 1fr;}}
+  @media (max-width:600px){.services-grid{grid-template-columns:1fr;}}
+
+  /* PROCESS */
+  .process-list{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:0;
+    counter-reset:step;
+  }
+  .process-item{
+    padding:0 22px;
+    border-left:1px solid var(--border);
+    position:relative;
+  }
+  .process-item:first-child{border-left:none;}
+  .process-num{
+    font-family:'JetBrains Mono',monospace;
+    color:var(--gold);
+    font-size:0.85rem;
+    margin-bottom:14px;
+  }
+  .process-item h3{font-size:1.05rem; margin-bottom:10px; color:#fff;}
+  .process-item p{color:var(--text-dim); font-size:0.88rem;}
+  @media (max-width:900px){
+    .process-list{grid-template-columns:1fr 1fr; row-gap:32px;}
+    .process-item:nth-child(3){border-left:none;}
+  }
+  @media (max-width:560px){
+    .process-list{grid-template-columns:1fr; row-gap:28px;}
+    .process-item{border-left:none; padding-left:0; border-top:1px solid var(--border); padding-top:22px;}
+    .process-item:first-child{border-top:none; padding-top:0;}
+  }
+
+  /* PRICING */
+  .pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+    align-items:stretch;
+  }
+  .price-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px 26px;
+    display:flex; flex-direction:column;
+  }
+  .price-card.featured{
+    border-color:var(--gold);
+    background:linear-gradient(180deg, rgba(255,184,0,0.06), var(--surface) 40%);
+    position:relative;
+  }
+  .price-card.featured::before{
+    content:"MOST PICKED";
+    position:absolute; top:-13px; left:26px;
+    background:var(--gold); color:#101010;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.68rem; font-weight:700;
+    padding:4px 10px; border-radius:999px;
+    letter-spacing:0.06em;
+  }
+  .price-name{font-size:1.1rem; color:#fff; margin-bottom:6px;}
+  .price-amount{
+    font-family:'JetBrains Mono',monospace;
+    font-size:2.1rem; color:var(--teal); margin-bottom:4px;
+  }
+  .price-amount span{font-size:0.9rem; color:var(--text-faint); font-family:'Inter',sans-serif;}
+  .price-desc{color:var(--text-dim); font-size:0.88rem; margin-bottom:22px;}
+  .price-card ul{margin-bottom:26px; flex:1;}
+  .price-card ul li{
+    font-size:0.88rem; color:var(--text-dim);
+    padding:7px 0 7px 24px; position:relative;
+    border-top:1px solid var(--border);
+  }
+  .price-card ul li:first-child{border-top:none;}
+  .price-card ul li::before{content:"✓"; position:absolute; left:0; color:var(--teal); font-weight:700;}
+  @media (max-width:900px){.pricing-grid{grid-template-columns:1fr;}}
+
+  /* TESTIMONIALS */
+  .testi-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+  }
+  .testi-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:28px 24px;
+  }
+  .testi-stars{color:var(--gold); margin-bottom:14px; font-size:0.95rem;}
+  .testi-card p{color:var(--text-dim); font-size:0.92rem; margin-bottom:20px;}
+  .testi-person{display:flex; align-items:center; gap:12px;}
+  .testi-avatar{
+    width:40px; height:40px; border-radius:50%;
+    background:linear-gradient(135deg, var(--teal), var(--gold));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk',sans-serif; font-weight:700; color:#0A1F26;
+  }
+  .testi-person strong{display:block; color:#fff; font-size:0.9rem;}
+  .testi-person span{font-size:0.78rem; color:var(--text-faint);}
+  @media (max-width:900px){.testi-grid{grid-template-columns:1fr;}}
+
+  /* FAQ */
+  .faq-item{
+    border-bottom:1px solid var(--border);
+    padding:20px 0;
+  }
+  .faq-q{
+    display:flex; justify-content:space-between; align-items:center;
+    cursor:pointer; font-weight:600; color:#fff; font-size:1rem;
+    gap:20px;
+  }
+  .faq-q .plus{color:var(--gold); font-size:1.3rem; transition:transform .2s ease; flex-shrink:0;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{
+    max-height:0; overflow:hidden;
+    color:var(--text-dim); font-size:0.92rem;
+    transition:max-height .3s ease, padding .3s ease;
+  }
+  .faq-item.open .faq-a{max-height:200px; padding-top:14px;}
+
+  /* CONTACT */
+  .contact-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:40px;
+    align-items:start;
+  }
+  .contact-form{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:30px;
+  }
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block; font-size:0.82rem; color:var(--text-dim); margin-bottom:7px; font-weight:500;
+  }
+  .field input, .field select, .field textarea{
+    width:100%;
+    background:var(--bg-alt);
+    border:1px solid var(--border);
+    border-radius:9px;
+    padding:12px 14px;
+    color:var(--text);
+    font-family:'Inter',sans-serif;
+    font-size:0.94rem;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-color:var(--teal);
+  }
+  .field textarea{resize:vertical; min-height:90px;}
+  .contact-side h3{font-size:1.3rem; margin-bottom:16px;}
+  .contact-side p{color:var(--text-dim); margin-bottom:24px;}
+  .contact-list{display:flex; flex-direction:column; gap:16px;}
+  .contact-list li{
+    display:flex; align-items:center; gap:14px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:16px 18px;
+  }
+  .contact-list .ic{
+    width:38px; height:38px; border-radius:9px;
+    background:var(--surface-2);
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.05rem; flex-shrink:0;
+  }
+  .contact-list strong{display:block; color:#fff; font-size:0.9rem;}
+  .contact-list span{font-size:0.82rem; color:var(--text-faint);}
+  @media (max-width:900px){.contact-grid{grid-template-columns:1fr;}}
+
+  /* FOOTER */
+  footer{
+    border-top:1px solid var(--border);
+    padding:40px 0 30px;
+    background:var(--bg-alt);
+  }
+  .footer-inner{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:16px;
+  }
+  footer p{color:var(--text-faint); font-size:0.85rem;}
+  .footer-links{display:flex; gap:20px;}
+  .footer-links a{color:var(--text-faint); font-size:0.85rem;}
+  .footer-links a:hover{color:var(--teal);}
+
+  /* FLOATING WHATSAPP/CALL TOGGLE WIDGET */
+  .contact-widget{
+    position:fixed;
+    right:20px;
+    bottom:20px;
+    z-index:100;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-end;
+    gap:12px;
+  }
+  .widget-switch{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:999px;
+    padding:8px 8px 8px 16px;
+    box-shadow:var(--shadow);
+  }
+  .widget-switch span{
+    font-size:0.78rem;
+    font-weight:600;
+    color:var(--text-faint);
+    font-family:'JetBrains Mono',monospace;
+    transition:color .2s ease;
+  }
+  .widget-switch span.active-label{color:var(--teal);}
+  .toggle-track{
+    width:46px; height:26px;
+    background:var(--bg-alt);
+    border:1px solid var(--border);
+    border-radius:999px;
+    position:relative;
+    cursor:pointer;
+    flex-shrink:0;
+  }
+  .toggle-thumb{
+    position:absolute;
+    top:2px; left:2px;
+    width:20px; height:20px;
+    border-radius:50%;
+    background:var(--teal);
+    transition:transform .22s ease, background .22s ease;
+  }
+  .toggle-track.is-call .toggle-thumb{
+    transform:translateX(20px);
+    background:var(--gold);
+  }
+  .widget-action{
+    width:62px; height:62px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-size:1.6rem;
+    color:#101010;
+    background:linear-gradient(135deg, var(--teal), var(--teal-dim));
+    box-shadow:0 12px 30px -8px rgba(45,212,191,0.6);
+    cursor:pointer;
+    transition:transform .2s ease, background .2s ease, box-shadow .2s ease;
+    animation:pulse 2.6s infinite;
+  }
+  .widget-action:hover{transform:scale(1.06);}
+  .widget-action.mode-call{
+    background:linear-gradient(135deg, var(--gold), var(--gold-dim));
+    box-shadow:0 12px 30px -8px rgba(255,184,0,0.6);
+  }
+  @keyframes pulse{
+    0%{box-shadow:0 0 0 0 rgba(45,212,191,0.45);}
+    70%{box-shadow:0 0 0 14px rgba(45,212,191,0);}
+    100%{box-shadow:0 0 0 0 rgba(45,212,191,0);}
+  }
+  .widget-action.mode-call{animation:pulseGold 2.6s infinite;}
+  @keyframes pulseGold{
+    0%{box-shadow:0 0 0 0 rgba(255,184,0,0.45);}
+    70%{box-shadow:0 0 0 14px rgba(255,184,0,0);}
+    100%{box-shadow:0 0 0 0 rgba(255,184,0,0);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+
+  .nav-widget-btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:9px 16px;
+    border-radius:999px;
+    border:1px solid var(--border);
+    font-size:0.85rem; font-weight:600;
+    color:var(--text);
+    background:var(--surface);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">
+      <span class="logo-mark">R</span>
+      RankForge <span style="color:var(--text-faint); font-weight:500;">Digital</span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#process">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="#contact" class="btn btn-ghost btn-sm">Free Audit</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero wrap">
+  <div>
+    <div class="eyebrow">SEO · Google Ads · Growth</div>
+    <h1>Stop losing customers to the <span>competitor ranking above you.</span></h1>
+    <p>RankForge Digital builds SEO and Google Ads campaigns that put your business in front of people who are already searching to buy. No jargon, no guesswork — just rankings, clicks, and leads you can track.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-gold">Get Your Free SEO Audit</a>
+      <a href="https://wa.me/917985307738?text=Hi%20RankForge%2C%20I%20want%20to%20grow%20my%20business%20on%20Google." target="_blank" rel="noopener" class="btn btn-ghost">💬 Chat on WhatsApp</a>
+    </div>
+    <div class="hero-trust">
+      <div><strong>150+</strong><span>businesses ranked</span></div>
+      <div><strong>3.2x</strong><span>avg. organic traffic growth</span></div>
+      <div><strong>₹50L+</strong><span>ad spend managed</span></div>
+      <div><strong>4.9/5</strong><span>average client rating</span></div>
+    </div>
+  </div>
+
+  <div class="rank-card">
+    <div class="rank-card-bar">
+      <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+      <div class="rank-card-url">google.com/search?q=best+plumber+near+me</div>
+    </div>
+    <div class="rank-card-body">
+      <div class="rank-card-label">Your website's position</div>
+      <div class="rank-number" id="rankNumber" data-step="0">47</div>
+      <div class="rank-suffix">on page 5 — before RankForge</div>
+      <div class="rank-track"><div class="rank-track-fill"></div></div>
+      <div class="rank-meta">
+        <span>Day 1</span>
+        <strong>Day 90 → Position #1</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad alt" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">What we do</div>
+      <h2>Two engines. One goal: more customers.</h2>
+      <p>SEO builds compounding, long-term visibility. Google Ads gets you in front of buyers today. We run them together so you're never waiting on one to work.</p>
+    </div>
+    <div class="services-grid">
+      <div class="service-card">
+        <div class="service-icon">🔍</div>
+        <h3>Search Engine Optimization</h3>
+        <p>Rank higher on Google organically and keep the traffic without paying per click.</p>
+        <ul>
+          <li>Technical SEO &amp; site speed fixes</li>
+          <li>On-page &amp; content optimization</li>
+          <li>Local SEO &amp; Google Business Profile</li>
+          <li>Authority link building</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">🎯</div>
+        <h3>Google Ads Management</h3>
+        <p>Every rupee of ad spend tracked, tested, and pointed at people ready to buy.</p>
+        <ul>
+          <li>Search &amp; Shopping campaigns</li>
+          <li>Display &amp; YouTube remarketing</li>
+          <li>Landing page conversion tuning</li>
+          <li>Weekly bid &amp; budget optimization</li>
+        </ul>
+      </div>
+      <div class="service-card">
+        <div class="service-icon">📊</div>
+        <h3>Analytics &amp; Reporting</h3>
+        <p>Clear monthly reports so you always know exactly what your money is doing.</p>
+        <ul>
+          <li>Rank tracking dashboard</li>
+          <li>Conversion &amp; call tracking</li>
+          <li>Competitor benchmarking</li>
+          <li>Plain-English monthly reviews</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="process">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">How we work</div>
+      <h2>From invisible to unmissable, in four steps.</h2>
+    </div>
+    <div class="process-list">
+      <div class="process-item">
+        <div class="process-num">01 / AUDIT</div>
+        <h3>Free website &amp; ads audit</h3>
+        <p>We check your rankings, site health, and current ad spend to find exactly where you're losing money.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num">02 / STRATEGY</div>
+        <h3>Custom growth plan</h3>
+        <p>A roadmap built around your industry, city, and budget — not a copy-paste template.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num">03 / EXECUTE</div>
+        <h3>SEO + Ads go live</h3>
+        <p>We optimize your site and launch targeted campaigns while you focus on running your business.</p>
+      </div>
+      <div class="process-item">
+        <div class="process-num">04 / SCALE</div>
+        <h3>Report, refine, repeat</h3>
+        <p>Monthly reporting shows what's working, so we can double down and scale the results.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad alt" id="pricing">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Pricing</div>
+      <h2>Simple packages, no lock-in contracts.</h2>
+      <p>Every plan includes rank tracking and a monthly report. Ad spend is billed separately, direct to Google.</p>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Starter</div>
+        <div class="price-amount">₹9,999<span>/month</span></div>
+        <div class="price-desc">For local businesses just getting started with Google visibility.</div>
+        <ul>
+          <li>Local SEO (1 city)</li>
+          <li>Google Business Profile setup</li>
+          <li>On-page optimization</li>
+          <li>Monthly ranking report</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Choose Starter</a>
+      </div>
+      <div class="price-card featured">
+        <div class="price-name">Growth</div>
+        <div class="price-amount">₹24,999<span>/month</span></div>
+        <div class="price-desc">Our most popular plan — SEO and Google Ads working together.</div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Google Ads campaign setup &amp; management</li>
+          <li>Landing page optimization</li>
+          <li>Link building (5+ / month)</li>
+          <li>Bi-weekly strategy calls</li>
+        </ul>
+        <a href="#contact" class="btn btn-gold">Choose Growth</a>
+      </div>
+      <div class="price-card">
+        <div class="price-name">Pro</div>
+        <div class="price-amount">₹49,999<span>/month</span></div>
+        <div class="price-desc">For multi-location or competitive industries that need aggressive growth.</div>
+        <ul>
+          <li>Everything in Growth</li>
+          <li>Multi-city / multi-location SEO</li>
+          <li>Advanced remarketing &amp; YouTube ads</li>
+          <li>Dedicated account manager</li>
+          <li>Weekly reporting</li>
+        </ul>
+        <a href="#contact" class="btn btn-ghost">Choose Pro</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Client results</div>
+      <h2>What business owners say after working with us.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"We went from page 4 to the top 3 results for our main keyword in about two months. Calls from Google searches actually started coming in."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">A</div>
+          <div><strong>Ankit Sharma</strong><span>Owner, home interiors business</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Our Google Ads budget was being wasted before. RankForge rebuilt our campaigns and our cost per lead dropped by almost half."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">P</div>
+          <div><strong>Priya Nair</strong><span>Founder, clinic chain</span></div>
+        </div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p>"Clear monthly reports, no confusing jargon, and they actually pick up the phone when we call. That alone is rare in this industry."</p>
+        <div class="testi-person">
+          <div class="testi-avatar">R</div>
+          <div><strong>Rohan Mehta</strong><span>Director, logistics company</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad alt" id="faq">
+  <div class="wrap" style="max-width:760px;">
+    <div class="section-head" style="margin-bottom:8px;">
+      <div class="eyebrow">Questions</div>
+      <h2>Before you reach out</h2>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">How soon will I see SEO results? <span class="plus">+</span></div>
+      <div class="faq-a">Most clients see initial ranking movement within 4–8 weeks, with stronger, compounding results by month 3–4. SEO is a long-term engine, unlike ads which can start driving traffic within days.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Do you require a long-term contract? <span class="plus">+</span></div>
+      <div class="faq-a">No. All plans are month-to-month. We earn your business every month through results, not a lock-in agreement.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Is my Google Ads budget included in the plan price? <span class="plus">+</span></div>
+      <div class="faq-a">No — the plan fee covers our management and strategy. Your ad spend is billed directly by Google so you always have full visibility and control over your own budget.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q">Can I talk to someone before signing up? <span class="plus">+</span></div>
+      <div class="faq-a">Absolutely — use the toggle button in the corner of this page to call or WhatsApp us directly, or fill in the contact form below.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section-pad" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Get in touch</div>
+      <h2>Let's find out where you're losing customers.</h2>
+      <p>Fill the form and we'll send your free audit over WhatsApp, or reach out directly using the details below.</p>
+    </div>
+    <div class="contact-grid">
+      <form class="contact-form" id="contactForm">
+        <div class="field">
+          <label for="cf-name">Your name</label>
+          <input type="text" id="cf-name" placeholder="e.g. Rohit Verma" required>
+        </div>
+        <div class="field">
+          <label for="cf-phone">Phone number</label>
+          <input type="tel" id="cf-phone" placeholder="e.g. 98xxxxxxxx" required>
+        </div>
+        <div class="field">
+          <label for="cf-service">Interested in</label>
+          <select id="cf-service">
+            <option>SEO</option>
+            <option>Google Ads</option>
+            <option>Both SEO + Google Ads</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="cf-message">Tell us about your business</label>
+          <textarea id="cf-message" placeholder="What do you sell, and what's your website?"></textarea>
+        </div>
+        <button type="submit" class="btn btn-gold" style="width:100%;">Send via WhatsApp</button>
+      </form>
+      <div class="contact-side">
+        <h3>Prefer to talk directly?</h3>
+        <p>Use the toggle in the bottom-right corner of this page anytime to switch between calling us and messaging us on WhatsApp — or use the details below.</p>
+        <ul class="contact-list">
+          <li>
+            <div class="ic">📱</div>
+            <div><strong>Call or WhatsApp</strong><span>+91 79853 07738</span></div>
+          </li>
+          <li>
+            <div class="ic">🕐</div>
+            <div><strong>Working hours</strong><span>Mon–Sat, 10:00 AM – 7:00 PM</span></div>
+          </li>
+          <li>
+            <div class="ic">✉️</div>
+            <div><strong>Response time</strong><span>Usually within 30 minutes</span></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-inner">
+    <p>© 2026 RankForge Digital. All rights reserved.</p>
+    <div class="footer-links">
+      <a href="#services">Services</a>
+      <a href="#pricing">Pricing</a>
+      <a href="https://wa.me/917985307738" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="tel:+917985307738">Call</a>
+    </div>
+  </div>
+</footer>
+
+<!-- Floating Call / WhatsApp toggle widget -->
+<div class="contact-widget">
+  <div class="widget-switch">
+    <span id="labelMsg" class="active-label">Message</span>
+    <div class="toggle-track" id="toggleTrack" role="switch" aria-checked="false" tabindex="0" aria-label="Switch between WhatsApp message and call">
+      <div class="toggle-thumb"></div>
+    </div>
+    <span id="labelCall">Call</span>
+  </div>
+  <a href="#" class="widget-action" id="widgetAction" aria-label="Contact us">💬</a>
+</div>
+
+<script>
+  // Mobile nav toggle
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // FAQ accordion
+  document.querySelectorAll('.faq-item').forEach(item => {
+    item.querySelector('.faq-q').addEventListener('click', () => {
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  // Hero rank number animation
+  const rankEl = document.getElementById('rankNumber');
+  const steps = ['47', '18', '4', '1'];
+  let stepIndex = 0;
+  setInterval(() => {
+    stepIndex = (stepIndex + 1) % steps.length;
+    rankEl.textContent = steps[stepIndex];
+    rankEl.setAttribute('data-step', stepIndex);
+  }, 1500);
+
+  // WhatsApp / Call toggle widget
+  const WHATSAPP_NUMBER = '917985307738';
+  const toggleTrack = document.getElementById('toggleTrack');
+  const widgetAction = document.getElementById('widgetAction');
+  const labelMsg = document.getElementById('labelMsg');
+  const labelCall = document.getElementById('labelCall');
+  let isCallMode = false;
+
+  function updateWidget() {
+    if (isCallMode) {
+      toggleTrack.classList.add('is-call');
+      toggleTrack.setAttribute('aria-checked', 'true');
+      widgetAction.classList.add('mode-call');
+      widgetAction.textContent = '📞';
+      widgetAction.href = 'tel:+917985307738';
+      widgetAction.removeAttribute('target');
+      labelCall.classList.add('active-label');
+      labelMsg.classList.remove('active-label');
+    } else {
+      toggleTrack.classList.remove('is-call');
+      toggleTrack.setAttribute('aria-checked', 'false');
+      widgetAction.classList.remove('mode-call');
+      widgetAction.textContent = '💬';
+      widgetAction.href = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent('Hi RankForge, I want to grow my business on Google.');
+      widgetAction.setAttribute('target', '_blank');
+      labelMsg.classList.add('active-label');
+      labelCall.classList.remove('active-label');
+    }
+  }
+
+  function toggleMode() {
+    isCallMode = !isCallMode;
+    updateWidget();
+  }
+
+  toggleTrack.addEventListener('click', toggleMode);
+  toggleTrack.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggleMode(); }
+  });
+  updateWidget();
+
+  // Contact form -> sends details via WhatsApp
+  document.getElementById('contactForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    const name = document.getElementById('cf-name').value.trim();
+    const phone = document.getElementById('cf-phone').value.trim();
+    const service = document.getElementById('cf-service').value;
+    const message = document.getElementById('cf-message').value.trim();
+
+    const text = `Hi RankForge, I'd like to enquire about your services.%0A%0AName: ${encodeURIComponent(name)}%0APhone: ${encodeURIComponent(phone)}%0AInterested in: ${encodeURIComponent(service)}%0AMessage: ${encodeURIComponent(message || 'N/A')}`;
+
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, '_blank');
+  });
+</script>
+
+</body>
+</html>
